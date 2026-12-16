@@ -1,0 +1,85 @@
+{
+  "stretch": 0.9723,
+  "decay": 92.25,
+  "slope": 0.2964,
+  "doumDecay": 50.4,
+  "rad": -1.455,
+  "tauVel": 0.3344,
+  "gainDb": -11,
+  "hp": 40,
+  "strokes": {
+    "doum": {
+      "r": 0.04,
+      "tau": 5.217,
+      "doum": -0.3546,
+      "head": -15.2,
+      "damp": 0,
+      "doumDamp": 0,
+      "noise": -4,
+      "noiseF": 1780,
+      "noiseQ": 1.799,
+      "noiseT": 8.341
+    },
+    "tek": {
+      "r": 0.7728,
+      "tau": 0.7076,
+      "doum": -20.05,
+      "head": -4.616,
+      "damp": 107.5,
+      "doumDamp": 0.28,
+      "noise": 1.624,
+      "noiseF": 2814,
+      "noiseQ": 1.083,
+      "noiseT": 74.61
+    },
+    "ka": {
+      "r": 0.84,
+      "tau": 0.5797,
+      "doum": -14.21,
+      "head": -4.397,
+      "damp": 99.66,
+      "doumDamp": 0.4,
+      "noise": -0.7652,
+      "noiseF": 2383,
+      "noiseQ": 0.6588,
+      "noiseT": 27.42
+    },
+    "slap": {
+      "r": 0.4937,
+      "tau": 0.4488,
+      "doum": -11.08,
+      "head": -3.609,
+      "damp": 136,
+      "doumDamp": 0.9983,
+      "noise": 0.1866,
+      "noiseF": 1500,
+      "noiseQ": 0.7,
+      "noiseT": 41.66
+    },
+    "snap": {
+      "r": 0.9555,
+      "tau": 0.4747,
+      "doum": -17.03,
+      "head": -4.743,
+      "damp": 197.1,
+      "doumDamp": 1,
+      "noise": 4.112,
+      "noiseF": 4809,
+      "noiseQ": 0.775,
+      "noiseT": 40.62
+    },
+    "mute": {
+      "r": 0.133,
+      "tau": 1.22,
+      "doum": -5.09,
+      "head": -7,
+      "damp": 165.8,
+      "doumDamp": 1,
+      "noise": 8.518,
+      "noiseF": 423.6,
+      "noiseQ": 0.7221,
+      "noiseT": 67.47
+    }
+  }
+}
+

@@ -37,3 +37,32 @@ test('each library reading has a bundled narration clip',()=>{
    }
  }
 })
+test('percussion leaves narration and questions open and follows the bridge',()=>{
+ const cues=compose('The storm! Who came?\n\nA storm!')
+ for(const e of cues){
+   if(e.phase==='Reading'||e.text.includes('?'))assert.deepEqual(e.strokes,[])
+   assert(e.strokes.length<=2)
+   for(const [,t] of e.strokes)assert(t>=0&&t<e.duration)
+ }
+ const bridge=cues.find(e=>e.phase==='Bridge')
+ assert.deepEqual(bridge.strokes.map(s=>s[0]),['doum','tek'])
+ assert(bridge.breath[1][1]>bridge.breath[0][1])
+})
+test('rendered drum is audible, bounded, and independently mutable',()=>{
+ const fs=require('node:fs')
+ const {Duo}=Function(fs.readFileSync('public/duo.js','utf8')+';return Folk')()
+ const cue=compose(text)[0]
+ function render(percussion,strokes){
+   const model=new Duo(48000)
+   model.cue({percussion})
+   model.cue({...cue,strokes})
+   const l=new Float32Array(24000)
+   model.render(l,l.slice())
+   return l
+ }
+ const muted=render(false,cue.strokes)
+ assert.deepEqual(muted,render(true,[]))
+ const mix=render(true,cue.strokes)
+ assert(mix.every(x=>Math.abs(x)<1))
+ assert(mix.some((x,i)=>Math.abs(x-muted[i])>.01))
+})

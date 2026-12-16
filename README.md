@@ -15,7 +15,7 @@ Choose Emma or Michael under Narrator to synthesize live on WebGPU. The worker l
 3. **Form.** An overture states the first motif. Dialogue answers sentences inside scenes. Spacious reserves replies for questions. A bridge introduces the next scene, and the coda recalls the opening. Questions rise and alternate returns stretch a note.
 4. **Score.** Save score exports an ordered JSON array including passage text, sentence index, theme, mood, BPM, estimated duration in seconds and notes. Each note is [MIDI pitch, seconds from cue start, seconds held, velocity]. Playback can change without recomposing the piece.
 5. **Interpretation.** In public/player.js the reading clock can follow speech completion or estimated reading time. During speech the drone recedes. The bowed reply takes over after speech ends. In engine/ensemble.ts mood affects bow contact, pressure and vibrato. Optional example gesture values affect drone gain, bow pressure and vibrato. Camera tracking stays outside this composition study.
-6. **Rendering.** Web Audio runs the gaida drone and gadulka from languel/instruments-balkans at 2e6bde000df98eae7465f51db3f234c23bde7a99, based on Stephen Wu’s MIT-licensed instruments. See public/LICENSE. The vendored TypeScript is the runtime subset. To regenerate the committed browser bundle run
+6. **Rendering.** Web Audio runs the gaida drone, tarabuka and gadulka from languel/instruments-balkans at 2e6bde000df98eae7465f51db3f234c23bde7a99, based on Stephen Wu’s MIT-licensed instruments. See public/LICENSE. The vendored TypeScript is the runtime subset. To regenerate the committed browser bundle run
    ```
    npx esbuild@0.25.12 engine/ensemble.ts --bundle --minify --global-name=Folk --outfile=public/duo.js
    ```
@@ -25,3 +25,9 @@ Choose Emma or Michael under Narrator to synthesize live on WebGPU. The worker l
 Serve with `python3 -m http.server 3000 --directory public`. Run `node --test score.test.cjs`. For the additional mobile smoke test install Playwright and set CHROME to a Chromium executable, then run `node mobile.cjs` against the local server.
 
 Choose GitHub Actions as the Pages source in Settings → Pages. The workflow tests pull requests and main, then publishes only public/ on main. A manual run on main can also publish. Private repositories require a plan supporting Pages. Treat the deployed site as public. Edited stories stay in tab memory and are never committed by the player.
+
+### Sparse percussion
+
+Toggle Tarabuka during playback to compare the mix. A center stroke (doum) opens and closes the story and marks selected bridges. Lighter rim strokes (tek and ka) follow the bow on selected transitions and urgent replies. Readings and question replies have no scheduled hits. The gaida drone follows a separate pressure contour through the reed model's dynamics control.
+
+Score exports include strokes as [name, offset in seconds, velocity] and breath as [offset in seconds, dynamics offset]. Muting percussion exports empty stroke lists.

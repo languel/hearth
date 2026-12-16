@@ -82,6 +82,24 @@ function compose(text,form='dialogue',names=''){
    }
  })
  add('Coda',0)
+ let bridges=0
+ for(const e of result){
+   const {phase,notes,mood,duration}=e
+   // Strike in the space before the bow, or echo its second note.
+   const strokes=e.strokes=[]
+   e.breath=phase==='Reading'?[[0,-9+3*mood]]:
+     [[0,-3],[duration*.23,6+5*mood],[duration*.73,phase==='Coda'?-14:-5]]
+   if(phase==='Overture'||phase==='Coda'){
+     strokes.push(['doum',.09,phase==='Coda'?48:61])
+   }else if(phase==='Bridge'){
+     bridges++
+     if(mood<0&&bridges%2===0)continue
+     strokes.push(['doum',.085,56+9*mood])
+     if(mood>0||bridges%3===0)strokes.push(['tek',notes[1][1]+.12,39])
+   }else if(phase==='Answer'&&mood>0&&!e.text.includes('?')){
+     strokes.push(['ka',notes[2][1]+.1,43])
+   }
+ }
  return result
 }
 if(typeof module!=='undefined')module.exports={compose}
