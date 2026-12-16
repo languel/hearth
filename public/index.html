@@ -1,0 +1,29 @@
+<!doctype html>
+<html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Hearth · Story scores</title>
+<link rel="stylesheet" href="style.css">
+<main>
+<header><strong>✧ Hearth</strong><button id="edit">Edit story</button></header>
+<section><canvas id="sky"></canvas><div class="hero"><small>Story score</small><h1 id="name">The Lion &amp; the Mouse</h1></div>
+<div id="now"><small id="phase"></small><p id="passage"></p><div id="meta"></div></div></section>
+<nav><button id="play">▶ Play score</button><button id="restart" aria-label="Return to beginning">↺</button><label><input id="voice" type="checkbox"> Narrate</label></nav>
+<div id="status" role="status"></div>
+<details id="editor"><summary>Text &amp; motifs</summary>
+<label>Blank lines start a new scene<textarea id="story" rows="7">A lion slept under the trees. A mouse ran across his paw.
+
+The lion woke with a roar! “Spare me,” whispered the mouse. “One day I may help you.”
+
+The lion laughed and let her go.
+
+Days later, a hunter’s net caught the lion. Who could hear his cry?
+
+The mouse came softly through the grass. She gnawed the ropes until the lion was free.</textarea></label>
+<label>Motif words, separated by commas<input type="text" id="names" value="lion, mouse" placeholder="Automatic when empty"></label>
+<button id="compose">Compose</button> <button id="restore">Restore fable</button></details>
+<div class="row"><h2>Composition</h2><select aria-label="Arrangement" id="form"><option value="dialogue">Dialogue</option><option value="spare">Spacious</option></select></div>
+<p id="description"></p>
+<div id="arc"></div>
+<div class="row"><small id="total"></small><button id="download">Save score ↓</button></div>
+<div id="score"></div>
+<details><summary>How the score works</summary><p>Paragraphs mark scenes. Motif words carry a three-note shape across scenes. A question leaves the answer open. Bridges introduce the next motif, and the opening returns at the close.</p><p>During reading, a gaida holds G. The gadulka takes the melody between lines. Narrate uses your browser’s speech service, which may process text online. With Narrate off, the words stay on this device.</p></details>
+</main><script src="duo.js"></script><script src="compose.js"></script><script src="player.js"></script></html>
