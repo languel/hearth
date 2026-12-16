@@ -1,6 +1,12 @@
 # Hearth
 
-A mobile composition sketchbook for spoken stories. Tap Play score for a first pass, then change Dialogue to Spacious. Tap any cue to audition it alone. White marks the current cue, blue represents reading and copper represents instrumental music. Narrate uses browser speech synthesis. The device may use a network voice. No camera or microphone is needed.
+A mobile composition sketchbook for spoken stories. Pick a story and tap **Tell the story**. Compare Dialogue and Spacious, or tap a cue to audition it alone. White marks the current cue, blue represents reading and copper represents instrumental music.
+
+### Narration
+
+Automatic plays included MP3 clips for The Lion & the Mouse (Emma) and The Lantern (Michael). These were synthesized with Kokoro-82M v1.0, q8 at speed 0.94. The physical instruments are generated during playback. For edited stories Automatic uses device speech.
+
+Choose Emma or Michael under Narrator to synthesize live on WebGPU. The worker loads [kokoro-js 1.2.1](https://www.npmjs.com/package/kokoro-js) via jsDelivr and [Kokoro-82M](https://huggingface.co/onnx-community/Kokoro-82M-v1.0-ONNX) via Hugging Face (Apache 2.0, approximately 330 MB fp32 weights plus runtime). Use Wi-Fi and a WebGPU browser with sufficient memory. The worker prepares a sentence during the preceding musical cue. If live generation fails or WebGPU is unavailable, the device voice takes over. Device speech can send text to a network service. Music only uses timed reading. No microphone or camera is needed.
 
 ## From text to sound
 

@@ -26,3 +26,14 @@ test('renderable pitch, order, dynamics and duration',()=>{
    }
  }
 })
+
+test('each library reading has a bundled narration clip',()=>{
+ const fs=require('node:fs')
+ const library=JSON.parse(fs.readFileSync('public/stories.js','utf8').split('const library=')[1])
+ for(const [id,story] of library.entries()){
+   const score=compose(story.text,'dialogue',story.motifs)
+   for(const e of score.filter(e=>e.phase==='Reading')){
+     assert(fs.statSync('public/audio/'+id+'-'+e.i+'.mp3').size>1024)
+   }
+ }
+})

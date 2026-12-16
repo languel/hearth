@@ -50,7 +50,25 @@ function landscape(){
 onresize=landscape;landscape()
 
 let ctx,events,pos=0,active,timer,book
-const sample=$('story').value
+function storyId(){return library.findIndex(s=>s.text===book)}
+function voiceInfo(){
+ const mode=$('voice').value
+ const entry=library[storyId()]
+ $('play').textContent=mode==='off'?'▶ Play music':'▶︎ Tell the story'
+ $('voiceHelp').textContent=mode==='off'?'Instrumental score with timed reading.':
+ mode==='auto'&&entry?'Kokoro · '+(storyId()?'Michael':'Emma')+' · Ready to listen':
+ mode==='auto'||mode==='device'?'Device speech may process text online.':
+ 'Live Kokoro · First download about 330 MB. Use Wi-Fi. Falls back to device speech if needed.'
+}
+function choose(i){
+ $('story').value=library[i].text
+ $('names').value=library[i].motifs
+ build()
+}
+$('lion').onclick=()=>choose(0)
+$('sea').onclick=()=>choose(1)
+$('voice').onchange=()=>{halt();voiceInfo();$('status').textContent=''}
+
 function highlight(){
  const e=events[pos]
  $('phase').textContent=e.phase+' · '+(pos+1)+' / '+events.length
@@ -66,7 +84,9 @@ function build(){
  halt()
  book=$('story').value
  events=compose(book,$('form').value,$('names').value)
- $('name').textContent=book===sample?'The Lion & the Mouse':'Your story'
+ $('name').textContent=library[storyId()]?.title||'Your story'
+ ;['lion','sea'].forEach((id,i)=>$(id).setAttribute('aria-pressed',i===storyId()))
+ voiceInfo()
  $('description').textContent=$('form').value==='dialogue'?'The fiddle answers between sentences and leads each change of scene.':'More room for the voice. The fiddle enters at questions and scene changes.'
  $('total').textContent=events.length+' cues · ~'+Math.round(events.reduce((n,e)=>n+e.duration,0))+' sec'
  $('arc').replaceChildren();$('score').replaceChildren()
@@ -88,15 +108,19 @@ function build(){
 function halt(){
  clearTimeout(timer)
  const old=active;active=null
- if(old?.speech)window.speechSynthesis.cancel()
+ old?.abort.abort()
+ if(pending)releaseVoice()
+ if(old?.source){old.source.onended=null;old.source.stop()}
+ if(old?.speech){old.speech.onend=old.speech.onerror=null;window.speechSynthesis.cancel()}
+ $('status').textContent=''
  if(old?.node){
    old.gain.gain.setTargetAtTime(0,ctx.currentTime,.03)
    setTimeout(()=>{old.node.disconnect();old.gain.disconnect()},180)
  }
- $('play').textContent='▶ Play score'
+ voiceInfo()
 }
 async function start(single=false){
- const session=active={};$('play').textContent='■ Stop'
+ const session=active={abort:new AbortController(),story:storyId(),mode:$('voice').value};$('play').textContent='■ Stop'
  try{
    ctx??=new AudioContext()
    await ctx.resume()
@@ -116,14 +140,12 @@ async function start(single=false){
        if(single||pos===events.length-1){halt();if(!single){pos=0;highlight()}return}
        pos++;next()
      }
-     if(reading&&$('voice').checked&&window.speechSynthesis){
-       const u=new SpeechSynthesisUtterance(e.text)
-       session.speech=u;u.lang='en-US';u.rate=.93
-       u.onend=advance
-       u.onerror=()=>{if(active===session&&!done){$('status').textContent='Voice unavailable. Using timed reading.';clearTimeout(timer);timer=setTimeout(advance,e.duration*1000)}}
-       timer=setTimeout(()=>{u.onend=u.onerror=null;window.speechSynthesis.cancel();advance()},e.duration*3000+4000)
-       window.speechSynthesis.speak(u)
-     }else timer=setTimeout(advance,e.duration*1000)
+     if(session.mode!=='off'){
+       const upcoming=single?reading&&e:events.slice(pos).find(x=>!x.notes.length)
+       prepare(session,upcoming)
+       if(reading){narrate(session,e,advance);return}
+     }
+     timer=setTimeout(advance,e.duration*1000)
    }
    next()
  }catch(error){if(active===session){halt();$('status').textContent=error.message}}
@@ -132,7 +154,7 @@ $('play').onclick=()=>active?halt():start()
 $('restart').onclick=()=>{halt();pos=0;highlight()}
 $('edit').onclick=()=>{$('editor').open=true;$('story').focus()}
 $('compose').onclick=build
-$('restore').onclick=()=>{$('story').value=sample;$('names').value='lion, mouse';build()}
+$('restore').onclick=()=>choose(0)
 $('form').onchange=build
 $('download').onclick=()=>{
  const a=document.createElement('a')

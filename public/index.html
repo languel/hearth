@@ -1,12 +1,16 @@
 <!doctype html>
 <html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Hearth · Story scores</title>
+<title>Hearth · Storyteller</title>
 <link rel="stylesheet" href="style.css">
 <main>
 <header><strong>✧ Hearth</strong><button id="edit">Edit story</button></header>
-<section><canvas id="sky"></canvas><div class="hero"><small>Story score</small><h1 id="name">The Lion &amp; the Mouse</h1></div>
+<div class="shelf"><button id="lion">The Lion &amp; the Mouse<small>Fable · Emma</small></button><button id="sea">The Lantern<small>Folktale · Michael</small></button></div>
+<section><canvas id="sky"></canvas><div class="hero"><small>Storyteller</small><h1 id="name">The Lion &amp; the Mouse</h1></div>
 <div id="now"><small id="phase"></small><p id="passage"></p><div id="meta"></div></div></section>
-<nav><button id="play">▶ Play score</button><button id="restart" aria-label="Return to beginning">↺</button><label><input id="voice" type="checkbox"> Narrate</label></nav>
+<nav><button id="play">▶︎ Tell the story</button><button id="restart" aria-label="Return to beginning">↺</button></nav>
+<div class="row choices"><label for="voice">Narrator</label><select id="voice">
+<option value="auto">Automatic</option><option value="bf_emma">Emma · WebGPU</option><option value="am_michael">Michael · WebGPU</option><option value="device">Device voice</option><option value="off">Music only</option></select></div>
+<div id="voiceHelp"></div>
 <div id="status" role="status"></div>
 <details id="editor"><summary>Text &amp; motifs</summary>
 <label>Blank lines start a new scene<textarea id="story" rows="7">A lion slept under the trees. A mouse ran across his paw.
@@ -25,5 +29,5 @@ The mouse came softly through the grass. She gnawed the ropes until the lion was
 <div id="arc"></div>
 <div class="row"><small id="total"></small><button id="download">Save score ↓</button></div>
 <div id="score"></div>
-<details><summary>How the score works</summary><p>Paragraphs mark scenes. Motif words carry a three-note shape across scenes. A question leaves the answer open. Bridges introduce the next motif, and the opening returns at the close.</p><p>During reading, a gaida holds G. The gadulka takes the melody between lines. Narrate uses your browser’s speech service, which may process text online. With Narrate off, the words stay on this device.</p></details>
-</main><script src="duo.js"></script><script src="compose.js"></script><script src="player.js"></script></html>
+<details><summary>How the score works</summary><p>Paragraphs mark scenes. Motif words carry a three-note shape across scenes. A question leaves the answer open. Bridges introduce the next motif, and the opening returns at the close.</p><p>During reading, a gaida holds G. The gadulka takes the melody between lines. The two stories include Kokoro recordings. For your own text, Automatic uses device speech. WebGPU synthesizes locally after the model download. If unavailable, it falls back to device speech, which may process text online.</p></details>
+</main><script src="duo.js"></script><script src="compose.js"></script><script src="stories.js"></script><script src="narrator.js"></script><script src="player.js"></script></html>

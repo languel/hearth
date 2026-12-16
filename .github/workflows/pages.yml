@@ -14,7 +14,7 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: 22
-      - run: node --check public/player.js && node --check public/duo.js && node --test score.test.cjs
+      - run: node --check public/voice-worker.js && node --check public/narrator.js && node --check public/player.js && node --check public/duo.js && node --test score.test.cjs
       - uses: actions/upload-pages-artifact@v3
         if: github.ref == 'refs/heads/main' && github.event_name != 'pull_request'
         with:
